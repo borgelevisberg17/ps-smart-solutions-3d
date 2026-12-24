@@ -282,10 +282,15 @@ export function App() {
         })}
       </nav>
 
-      {/* Bottom-Right subtle interaction hint */}
-      <div className="hidden sm:flex fixed bottom-10 right-10 z-10 pointer-events-none items-center gap-2 text-[11px] font-medium text-slate-400">
-        <span>Arraste para interagir com a física 3D</span>
-      </div>
+      {/* Discreet watermark */}
+      <a
+        href="https://cachiluvia.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-1.5 sm:bottom-10 right-4 sm:right-10 z-20 text-[10px] sm:text-[11px] font-medium text-[#111827]/35 hover:text-[#111827]/75 transition-colors"
+      >
+        Desenvolvido pela @cachiluvia
+      </a>
 
       {/* Suspended Animated Details Panel (Framer Motion) */}
       <ProductDetailsModal

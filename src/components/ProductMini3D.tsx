@@ -16,11 +16,11 @@ export function ProductMini3D({
   mobileLayout = false,
 }: ProductMini3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const groupRef = useRef<THREE.Group | null>(null);
+  const rollMeshRef = useRef<THREE.Object3D | null>(null);
 
   useEffect(() => {
-    if (groupRef.current && product.id === 'rolo-fatura' && selectedSize) {
-      groupRef.current.scale.set(
+    if (rollMeshRef.current && product.id === 'rolo-fatura' && selectedSize) {
+      rollMeshRef.current.scale.set(
         selectedSize.scale.x,
         selectedSize.scale.y,
         selectedSize.scale.z
@@ -41,13 +41,13 @@ export function ProductMini3D({
       0.1,
       30
     );
-    // On mobile, pull slightly back & look slightly lower so the 3D product sits in the upper half above the bottom sheet
+    // On mobile, pull back comfortably and frame the product in the visible upper-middle zone
     if (mobileLayout) {
-      camera.position.set(0, 1.55, 4.4);
-      camera.lookAt(0, -0.15, 0);
+      camera.position.set(0, 1.85, 6.2);
+      camera.lookAt(0, -0.38, 0);
     } else {
-      camera.position.set(0, 1.45, 3.85);
-      camera.lookAt(0, 0.42, 0);
+      camera.position.set(0, 1.75, 5.1);
+      camera.lookAt(0, 0.32, 0);
     }
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
@@ -82,11 +82,11 @@ export function ProductMini3D({
     const pivot = new THREE.Group();
     const parts = createProductParts(product.id, false);
     parts.forEach((p) => pivot.add(p.mesh));
-    if (product.id === 'rolo-fatura' && selectedSize) {
-      pivot.scale.set(selectedSize.scale.x, selectedSize.scale.y, selectedSize.scale.z);
+    rollMeshRef.current = parts[0]?.mesh || null;
+    if (product.id === 'rolo-fatura' && selectedSize && rollMeshRef.current) {
+      rollMeshRef.current.scale.set(selectedSize.scale.x, selectedSize.scale.y, selectedSize.scale.z);
     }
     scene.add(pivot);
-    groupRef.current = pivot;
 
     let dragging = false;
     let prevX = 0;

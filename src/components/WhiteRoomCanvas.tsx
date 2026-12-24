@@ -37,7 +37,9 @@ export function WhiteRoomCanvas({
 
   const sceneRef = useRef<THREE.Scene | null>(null);
   const worldRef = useRef<CANNON.World | null>(null);
-  const partsRef = useRef<Array<PhysicsPart & { isPrinter?: boolean }>>([]);
+  const partsRef = useRef<
+    Array<PhysicsPart & { isPrinter?: boolean; isLoadableRoll?: boolean }>
+  >([]);
   const printerRigRef = useRef<POSPrinterRig | null>(null);
 
   const targetScaleRef = useRef(new THREE.Vector3(1, 1, 1));
@@ -63,7 +65,9 @@ export function WhiteRoomCanvas({
 
   useEffect(() => {
     printerStateRef.current = printerState;
-    const rollPart = partsRef.current.find((p) => !p.isPrinter);
+    const rollPart =
+      partsRef.current.find((p) => p.isLoadableRoll) ||
+      partsRef.current.find((p) => !p.isPrinter);
 
     if (printerState === 'loading') {
       if (rollPart) {
@@ -443,11 +447,13 @@ export function WhiteRoomCanvas({
       currentScaleRef.current.lerp(targetScaleRef.current, 0.14);
 
       const rig = printerRigRef.current;
-      const rollPart = partsRef.current.find((p) => !p.isPrinter);
+      const rollPart =
+        partsRef.current.find((p) => p.isLoadableRoll) ||
+        partsRef.current.find((p) => !p.isPrinter);
 
       // Sync printer & non-roll physics parts
       for (const part of partsRef.current) {
-        if (!part.isPrinter && pState !== 'idle') {
+        if (part === rollPart && pState !== 'idle') {
           continue;
         }
         part.mesh.visible = true;
@@ -600,16 +606,16 @@ export function WhiteRoomCanvas({
       printerRigRef.current = null;
     }
 
-    const newParts: Array<PhysicsPart & { isPrinter?: boolean }> = createProductParts(
-      activeProduct.id,
-      true
-    );
+    const newParts: Array<
+      PhysicsPart & { isPrinter?: boolean; isLoadableRoll?: boolean }
+    > = createProductParts(activeProduct.id, true);
 
     const hasPrinterMachine = activeProduct.id === 'rolo-fatura' || activeProduct.id === 'rolo-tpa';
 
     if (activeProduct.id === 'rolo-fatura') {
       if (newParts[0]) {
-        newParts[0].body.position.set(-0.92, 1.85, 0.1);
+        newParts[0].isLoadableRoll = true;
+        newParts[0].body.position.set(-0.32, 1.85, 0.45);
         if (newParts[0].baseScale) {
           newParts[0].mesh.scale.copy(currentScaleRef.current);
         }
@@ -619,14 +625,14 @@ export function WhiteRoomCanvas({
       if (selectedRollSize && rig.setReceiptSize) {
         rig.setReceiptSize(selectedRollSize.id, selectedRollSize.label);
       }
-      rig.root.position.set(0.92, 0.8, 0.05);
+      rig.root.position.set(0.98, 0.8, 0.08);
       rig.root.rotation.y = -0.26;
       printerRigRef.current = rig;
 
       const pBody = new CANNON.Body({
         mass: 3.2,
         shape: new CANNON.Box(new CANNON.Vec3(0.52, 0.45, 0.7)),
-        position: new CANNON.Vec3(0.92, 0.8, 0.05),
+        position: new CANNON.Vec3(0.98, 0.8, 0.08),
         linearDamping: 0.35,
         angularDamping: 0.45,
       });
@@ -636,20 +642,20 @@ export function WhiteRoomCanvas({
       });
       newParts.push({ mesh: rig.root, body: pBody, isPrinter: true });
     } else if (activeProduct.id === 'rolo-tpa') {
-      // Shift the 4 TPA rolls to the left and place the 3D Multicaixa TPA terminal on the right
-      newParts.forEach((part) => {
-        part.body.position.x -= 0.88;
-      });
+      // Tag one of the loose TPA rolls as the loadable roll for "Ver exemplo"
+      if (newParts[2]) {
+        newParts[2].isLoadableRoll = true;
+      }
 
       const rig = createTPATerminal3D();
-      rig.root.position.set(0.92, 0.75, 0.05);
+      rig.root.position.set(1.08, 0.75, 0.1);
       rig.root.rotation.y = -0.28;
       printerRigRef.current = rig;
 
       const pBody = new CANNON.Body({
         mass: 2.6,
         shape: new CANNON.Box(new CANNON.Vec3(0.44, 0.46, 0.52)),
-        position: new CANNON.Vec3(0.92, 0.75, 0.05),
+        position: new CANNON.Vec3(1.08, 0.75, 0.1),
         linearDamping: 0.35,
         angularDamping: 0.45,
       });

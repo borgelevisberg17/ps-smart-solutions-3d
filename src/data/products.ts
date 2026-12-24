@@ -16,7 +16,7 @@ export interface RollSizeOption {
 }
 
 export interface ProductItem {
-  id: 'papel-a4' | 'rolo-fatura' | 'rolo-tpa' | 'fita-cola';
+  id: 'papel-a4' | 'papel-a4-a1one' | 'rolo-fatura' | 'rolo-tpa' | 'fita-cola';
   name: string;
   category: string;
   subtitle: string;
@@ -33,7 +33,7 @@ export const BRAND_CONTACT = {
   tagline: 'SMART SOLUTIONS',
   phones: ['937 463 310', '957 897 892'],
   whatsappNumber: '244937463310',
-  email: 'geral@pssmartsolutions.ao',
+  email: 'pssmartsolutions2025@gmail.com',
   address: 'Nova Urbanização, Rua Casas Gémeas, Cacuaco, Luanda',
 };
 
@@ -69,6 +69,38 @@ export const PRODUCTS: ProductItem[] = [
       },
     ],
     accentColor: '#F5B800',
+  },
+  {
+    id: 'papel-a4-a1one',
+    name: 'Papel A4 · A1One',
+    category: 'Papelaria & Escritório',
+    subtitle: 'A1One Multi-Purpose · 80g/m² · 500 Folhas/Resma',
+    description:
+      'Papel branco multiusos A1One de alta qualidade para fotocópias, impressão laser, jato de tinta e fax. Embalagem selada de 5 resmas por caixa.',
+    specs: [
+      'Formato A4 (210 × 297 mm)',
+      'Gramagem: 80 g/m² · PEFC Certificado',
+      '500 folhas por resma · 5 resmas por caixa',
+      'Photocopy · Laser · Inkjet · Fax',
+    ],
+    serviceNotes: [
+      'Entrega rápida em Luanda',
+      'Condições especiais para grandes quantidades',
+      'Faturação empresarial disponível',
+    ],
+    tiers: [
+      { id: '1x', label: '1 caixa', quantityBoxes: 1, priceKz: '18.500 Kz', numericPrice: 18500 },
+      { id: '5x', label: '5 caixas (cada)', quantityBoxes: 5, priceKz: '17.500 Kz', numericPrice: 17500 },
+      {
+        id: '10x',
+        label: '10 caixas (cada)',
+        quantityBoxes: 10,
+        priceKz: '16.500 Kz',
+        numericPrice: 16500,
+        highlight: true,
+      },
+    ],
+    accentColor: '#D61F26',
   },
   {
     id: 'rolo-fatura',
@@ -161,14 +193,14 @@ export const PRODUCTS: ProductItem[] = [
     id: 'fita-cola',
     name: 'Fita Cola',
     category: 'Embalagem & Logística',
-    subtitle: 'Fita Adesiva Acrílica · Alta Aderência',
+    subtitle: 'DURA · Âmbar & Transparente · Caixa 72 Unidades',
     description:
-      'Fita adesiva industrial transparente/âmbar com cola acrílica de forte fixação instantânea. Desenrolamento suave e resistente à tração para selagem segura de caixas.',
+      'Fita cola industrial DURA disponível em dois acabamentos (Âmbar e Transparente), com cola acrílica de forte fixação instantânea para selagem de caixas e logística.',
     specs: [
-      'Largura: 48 mm · Comprimento: 100 m',
-      'Filme BOPP de alta resistência mecânica',
-      'Adesivo acrílico duradouro que não amarelece',
-      'Ideal para armazéns, logística e mudanças',
+      'Dois tipos: Âmbar & Transparente',
+      'Dimensão: 48 mm × 50 m / 100 m',
+      'Caixa fechada com 72 unidades',
+      'Cola acrílica de alta aderência',
     ],
     serviceNotes: [
       'Excelente aderência em cartão canelado',

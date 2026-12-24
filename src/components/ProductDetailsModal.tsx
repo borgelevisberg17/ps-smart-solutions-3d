@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, X } from 'lucide-react';
+import { Layers, MapPin, Maximize2, PackageCheck, ShieldCheck, X } from 'lucide-react';
 import {
   BRAND_CONTACT,
   buildWhatsAppCheckoutUrl,
@@ -19,6 +19,7 @@ interface ProductDetailsModalProps {
 }
 
 const STUDIO_EASE = [0.22, 1, 0.36, 1] as const;
+const SPEC_ICONS = [Maximize2, Layers, PackageCheck, ShieldCheck];
 
 function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -52,34 +53,34 @@ export function ProductDetailsModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.24, ease: STUDIO_EASE }}
           onClick={onClose}
-          className="fixed inset-0 z-40 flex items-center justify-center md:p-8 bg-white/80 md:bg-[#081B5B]/20"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-white"
         >
-          {/* ================= DESKTOP: Smooth Split Studio Choreography ================= */}
+          {/* ================= DESKTOP: Full-Screen Studio Split ================= */}
           <div
             role="dialog"
             aria-modal="true"
             aria-label={product.name}
             onClick={(e) => e.stopPropagation()}
-            className="hidden md:grid relative w-full max-w-4xl max-h-[86vh] grid-cols-12 rounded-3xl shadow-[0_32px_90px_-20px_rgba(8,27,91,0.22)] overflow-hidden bg-white"
+            className="hidden md:grid relative w-screen h-screen grid-cols-12 overflow-hidden bg-white"
           >
-            {/* Left 3D Stage */}
+            {/* Left 3D Stage (50% full height) */}
             <motion.div
-              initial={{ opacity: 0, x: -24 }}
+              initial={{ opacity: 0, x: -28 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -16 }}
+              exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.38, ease: STUDIO_EASE }}
-              className="col-span-5 bg-[#F6F8FB] min-h-[480px] overflow-hidden will-change-transform"
+              className="col-span-6 bg-[#F6F8FB] h-screen overflow-hidden will-change-transform"
             >
               <ProductMini3D product={product} selectedSize={selectedRollSize} />
             </motion.div>
 
-            {/* Right Clean Details Sheet */}
+            {/* Right Clean Details Sheet (50% full height, spacious) */}
             <motion.div
-              initial={{ opacity: 0, x: 24 }}
+              initial={{ opacity: 0, x: 28 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 16 }}
+              exit={{ opacity: 0, x: 20 }}
               transition={{ duration: 0.38, ease: STUDIO_EASE }}
-              className="col-span-7 relative bg-white p-8 lg:p-10 flex flex-col justify-between gap-6 min-h-0 max-h-[86vh] overflow-y-auto overscroll-contain no-scrollbar will-change-transform"
+              className="col-span-6 relative bg-white p-12 lg:p-16 flex flex-col justify-between gap-8 h-screen overflow-y-auto overscroll-contain no-scrollbar will-change-transform"
             >
               <button
                 type="button"
@@ -177,15 +178,18 @@ export function ProductDetailsModal({
                 </p>
 
                 <div className="grid grid-cols-2 gap-x-6 gap-y-3 pt-1">
-                  {product.specs.map((spec) => (
-                    <div
-                      key={spec}
-                      className="text-xs text-[#111827]/70 flex items-baseline gap-2.5 leading-relaxed"
-                    >
-                      <span className="text-[#111827]/35 font-bold">—</span>
-                      <span>{spec}</span>
-                    </div>
-                  ))}
+                  {product.specs.map((spec, idx) => {
+                    const Icon = SPEC_ICONS[idx % SPEC_ICONS.length];
+                    return (
+                      <div
+                        key={spec}
+                        className="text-xs text-[#111827]/75 flex items-center gap-2.5 leading-relaxed"
+                      >
+                        <Icon className="w-3.5 h-3.5 text-[#111827]/55 shrink-0" />
+                        <span>{spec}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -244,9 +248,9 @@ export function ProductDetailsModal({
               className="fixed inset-x-0 bottom-0 z-20 pointer-events-auto will-change-transform"
             >
               {/* Invisible-opacity to semi-transparent white to solid white top fade */}
-              <div className="h-20 w-full bg-gradient-to-b from-white/0 via-white/75 to-white pointer-events-none" />
+              <div className="h-14 w-full bg-gradient-to-b from-white/0 via-white/75 to-white pointer-events-none" />
 
-              <div className="bg-white px-6 pb-7 pt-2 max-h-[56vh] overflow-y-auto overscroll-contain touch-pan-y no-scrollbar space-y-5">
+              <div className="bg-white px-6 pb-7 pt-1 max-h-[50vh] overflow-y-auto overscroll-contain touch-pan-y no-scrollbar space-y-4">
                 <div className="flex items-baseline justify-between gap-4">
                   <div className="space-y-1">
                     <h2 className="font-display text-2xl font-bold text-[#111827]">
@@ -325,15 +329,18 @@ export function ProductDetailsModal({
                 </p>
 
                 <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
-                  {product.specs.map((spec) => (
-                    <div
-                      key={spec}
-                      className="text-[11px] text-[#111827]/65 flex items-baseline gap-2 leading-relaxed"
-                    >
-                      <span className="text-[#111827]/35 font-bold">—</span>
-                      <span>{spec}</span>
-                    </div>
-                  ))}
+                  {product.specs.map((spec, idx) => {
+                    const Icon = SPEC_ICONS[idx % SPEC_ICONS.length];
+                    return (
+                      <div
+                        key={spec}
+                        className="text-[11px] text-[#111827]/70 flex items-center gap-2 leading-relaxed"
+                      >
+                        <Icon className="w-3.5 h-3.5 text-[#111827]/55 shrink-0" />
+                        <span>{spec}</span>
+                      </div>
+                    );
+                  })}
                 </div>
 
                 <a

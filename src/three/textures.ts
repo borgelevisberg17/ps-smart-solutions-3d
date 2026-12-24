@@ -144,6 +144,214 @@ export function createUltimaReamTexture() {
   return makeTexture(canvas);
 }
 
+export function createA1OneBoxTextures() {
+  // Front/Back face (red lid top, white lower box with A1One logo & barcode)
+  const { canvas: frontC, ctx: f } = createCanvas(512, 512);
+  f.fillStyle = '#F7F7F7';
+  f.fillRect(0, 0, 512, 512);
+
+  // Red lid band at top
+  f.fillStyle = '#D61F26';
+  f.fillRect(0, 0, 512, 165);
+  f.fillStyle = '#E59A24';
+  f.fillRect(0, 152, 512, 13);
+
+  // A1One logo on red lid
+  f.fillStyle = '#FFFFFF';
+  f.font = '800 54px "Inter", sans-serif';
+  f.fillText('a1ne', 34, 94);
+  f.font = '500 18px "Inter", sans-serif';
+  f.fillText('multi purpose quality paper', 34, 128);
+
+  // Red A1One print on white lower box
+  f.fillStyle = '#D61F26';
+  f.font = '800 74px "Inter", sans-serif';
+  f.fillText('a1ne', 44, 330);
+
+  // Barcode on right
+  f.fillStyle = '#FFFFFF';
+  f.fillRect(350, 340, 124, 96);
+  f.fillStyle = '#111827';
+  for (let x = 360; x < 464; x += 5) {
+    f.fillRect(x, 352, x % 3 === 0 ? 3 : 1.5, 68);
+  }
+
+  // Side face
+  const { canvas: sideC, ctx: s } = createCanvas(512, 512);
+  s.fillStyle = '#F7F7F7';
+  s.fillRect(0, 0, 512, 512);
+  s.fillStyle = '#D61F26';
+  s.fillRect(0, 0, 512, 165);
+  s.fillStyle = '#FFFFFF';
+  s.font = '800 48px "Inter", sans-serif';
+  s.fillText('a1ne · 80g', 40, 96);
+  s.fillStyle = '#D61F26';
+  s.font = '800 58px "Inter", sans-serif';
+  s.fillText('a1ne', 48, 320);
+
+  // Top face (red lid)
+  const { canvas: topC, ctx: t } = createCanvas(512, 512);
+  t.fillStyle = '#D61F26';
+  t.fillRect(0, 0, 512, 512);
+  t.fillStyle = '#E59A24';
+  t.fillRect(0, 360, 512, 22);
+  t.fillStyle = '#FFFFFF';
+  t.font = '800 84px "Inter", sans-serif';
+  t.fillText('a1ne', 48, 220);
+  t.font = '500 26px "Inter", sans-serif';
+  t.fillText('500 SHEETS · A4 · 80gsm', 48, 276);
+
+  return {
+    front: makeTexture(frontC),
+    side: makeTexture(sideC),
+    top: makeTexture(topC),
+  };
+}
+
+export function createA1OneReamTexture() {
+  const { canvas, ctx } = createCanvas(512, 512);
+  ctx.fillStyle = '#D61F26';
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Curved golden-orange wave
+  ctx.strokeStyle = '#E89B25';
+  ctx.lineWidth = 22;
+  ctx.beginPath();
+  ctx.moveTo(0, 290);
+  ctx.quadraticCurveTo(256, 360, 512, 265);
+  ctx.stroke();
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 108px "Inter", sans-serif';
+  ctx.fillText('a1ne', 42, 195);
+  ctx.font = '500 22px "Inter", sans-serif';
+  ctx.fillText('multi purpose quality paper', 160, 232);
+
+  ctx.font = '800 42px "Inter", sans-serif';
+  ctx.fillText('A4 · 80gsm', 44, 430);
+  ctx.font = '600 20px "Inter", sans-serif';
+  ctx.fillText('500 SHEETS · LASER · INKJET', 44, 466);
+
+  return makeTexture(canvas);
+}
+
+export function createThermalFaturaBoxTexture(): THREE.CanvasTexture {
+  const { canvas, ctx } = createCanvas(512, 320);
+  ctx.fillStyle = '#F5F6F8';
+  ctx.fillRect(0, 0, 512, 320);
+
+  // Top and bottom royal-blue bands matching image 2
+  ctx.fillStyle = '#1565C0';
+  ctx.fillRect(0, 0, 512, 46);
+  ctx.fillRect(0, 274, 512, 46);
+
+  ctx.fillStyle = '#111827';
+  ctx.textAlign = 'center';
+  ctx.font = '800 28px "Inter", sans-serif';
+  ctx.fillText('THERMAL PAPER ROLLS', 256, 128);
+  ctx.font = '600 26px "Inter", sans-serif';
+  ctx.fillText('80X70MM', 256, 180);
+  ctx.fillText('50 ROLLS/BOX', 256, 228);
+
+  return makeTexture(canvas);
+}
+
+export function createTPABoxTextures() {
+  // Top/Front face matching image 3 & 5 (green stripes + 3-roll diagram + 100 Rolls 57mm)
+  const { canvas: frontC, ctx: f } = createCanvas(512, 512);
+  f.fillStyle = '#F4F5F6';
+  f.fillRect(0, 0, 512, 512);
+
+  // Green bottom band
+  f.fillStyle = '#15803D';
+  f.fillRect(0, 446, 512, 66);
+
+  f.fillStyle = '#111827';
+  f.font = '800 34px "Inter", sans-serif';
+  f.fillText('THERMAL', 34, 74);
+  f.fillStyle = '#15803D';
+  f.font = '800 34px "Inter", sans-serif';
+  f.fillText('PAPER ROLL', 34, 114);
+
+  // Checkmarks list
+  f.fillStyle = '#1F2937';
+  f.font = '600 18px "Inter", sans-serif';
+  f.fillText('☑ TOP QUALITY', 34, 164);
+  f.fillText('☑ EASY TO PRINT', 34, 194);
+  f.fillText('☑ LONG SHELF TIME', 34, 224);
+
+  // 3-roll green outline illustration
+  f.strokeStyle = '#15803D';
+  f.lineWidth = 4;
+  f.strokeRect(44, 265, 96, 86);
+  f.strokeRect(140, 265, 96, 86);
+  f.strokeRect(92, 340, 96, 86);
+
+  // 100 Rolls 57mm badge
+  f.fillStyle = '#111827';
+  f.font = '800 50px "Inter", sans-serif';
+  f.fillText('100', 290, 345);
+  f.font = '700 22px "Inter", sans-serif';
+  f.fillText('Rolls', 385, 345);
+  f.fillText('57mm', 310, 380);
+
+  // Side face with specs table
+  const { canvas: sideC, ctx: s } = createCanvas(512, 512);
+  s.fillStyle = '#ECEEEF';
+  s.fillRect(0, 0, 512, 512);
+  s.fillStyle = '#15803D';
+  s.fillRect(40, 140, 432, 160);
+  s.fillStyle = '#FFFFFF';
+  s.font = '700 24px "Inter", sans-serif';
+  s.fillText('Size: 57mm × 40mm', 66, 200);
+  s.fillText('Quantity: 100 Rolls', 66, 248);
+
+  return {
+    front: makeTexture(frontC),
+    side: makeTexture(sideC),
+  };
+}
+
+export function createDuraFitaColaBoxTexture(): THREE.CanvasTexture {
+  const { canvas, ctx } = createCanvas(512, 384);
+  // Natural kraft cardboard
+  ctx.fillStyle = '#C49A6C';
+  ctx.fillRect(0, 0, 512, 384);
+
+  // Subtle cardboard grain
+  ctx.strokeStyle = 'rgba(90, 58, 28, 0.08)';
+  for (let y = 0; y < 384; y += 6) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(512, y);
+    ctx.stroke();
+  }
+
+  // DURA swoosh & brand
+  ctx.fillStyle = '#1F2937';
+  ctx.textAlign = 'center';
+  ctx.font = '800 58px "Inter", sans-serif';
+  ctx.fillText('DURA', 256, 124);
+
+  ctx.strokeStyle = '#B91C1C';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.arc(256, 118, 72, 0.2, Math.PI - 0.3);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1F2937';
+  ctx.font = '700 34px "Inter", sans-serif';
+  ctx.fillText('Fita cola', 256, 205);
+
+  ctx.font = '600 22px "Inter", sans-serif';
+  ctx.fillText('50m × 72 unidades', 256, 250);
+
+  ctx.font = '600 18px "Inter", sans-serif';
+  ctx.fillText('Fabricado pela MARTI ANG em Angola', 256, 326);
+
+  return makeTexture(canvas);
+}
+
 export function createPaperRollEndTexture(isTape = false): THREE.CanvasTexture {
   const { canvas, ctx } = createCanvas(512, 512);
   const cx = 256;
